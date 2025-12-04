@@ -1,0 +1,117 @@
+version: '3.0'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: flow_app_postgres
+    environment:
+      POSTGRES_USER: flow_app
+      POSTGRES_PASSWORD: flow_app_password
+      POSTGRES_DB: flow_app_development
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flow_app"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flow_app_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: flow_app_redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - flow_app_network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: flow_app_web
+    command: ./bin/rails server -b 0.0.0.0
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+      - node_modules:/rails/node_modules
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.docker
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgresql://flow_app:flow_app_password@db:5432/flow_app_development
+      - REDIS_URL=redis://redis:6379/0
+      - RAILS_MAX_THREADS=5
+      - PORT=3000
+      # WhatsApp variables - configure these in .env.docker or override in docker-compose.yml
+      - WHATSAPP_VERIFY_TOKEN=${WHATSAPP_VERIFY_TOKEN:-}
+      - WHATSAPP_FLOW_PRIVATE_KEY_PEM=${WHATSAPP_FLOW_PRIVATE_KEY_PEM:-}
+      - WHATSAPP_APP_SECRET=${WHATSAPP_APP_SECRET:-}
+      - WHATSAPP_ACCESS_TOKEN=${WHATSAPP_ACCESS_TOKEN:-}
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - flow_app_network
+
+  sidekiq:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: flow_app_sidekiq
+    command: bundle exec sidekiq
+    volumes:
+      - .:/rails
+      - bundle_cache:/usr/local/bundle
+    env_file:
+      - .env.docker
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgresql://flow_app:flow_app_password@db:5432/flow_app_development
+      - REDIS_URL=redis://redis:6379/0
+      - RAILS_MAX_THREADS=5
+      # WhatsApp variables
+      - WHATSAPP_VERIFY_TOKEN=${WHATSAPP_VERIFY_TOKEN:-}
+      - WHATSAPP_FLOW_PRIVATE_KEY_PEM=${WHATSAPP_FLOW_PRIVATE_KEY_PEM:-}
+      - WHATSAPP_APP_SECRET=${WHATSAPP_APP_SECRET:-}
+      - WHATSAPP_ACCESS_TOKEN=${WHATSAPP_ACCESS_TOKEN:-}
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - flow_app_network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  bundle_cache:
+    driver: local
+  node_modules:
+    driver: local
+
+networks:
+  flow_app_network:
+    driver: bridge
+    name: flow_app_network
+

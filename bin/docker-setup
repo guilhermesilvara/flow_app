@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+# Script para configurar e iniciar a aplicação no Docker
+
+set -e
+
+echo "🐳 Configurando ambiente Docker..."
+
+# Verifica se o arquivo .env.docker existe
+if [ ! -f .env.docker ]; then
+  echo "📝 Criando arquivo .env.docker a partir do exemplo..."
+  cp env.docker.example .env.docker
+  echo "⚠️  IMPORTANTE: Edite o arquivo .env.docker e configure suas variáveis do WhatsApp!"
+  echo ""
+fi
+
+# Carrega variáveis do .env.docker se existir
+if [ -f .env.docker ]; then
+  export $(cat .env.docker | grep -v '^#' | xargs)
+fi
+
+echo "🔨 Construindo imagens Docker..."
+docker-compose build
+
+echo "🚀 Iniciando containers..."
+docker-compose up -d
+
+echo "⏳ Aguardando serviços ficarem prontos..."
+sleep 5
+
+echo "📦 Executando migrations..."
+docker-compose exec web bin/rails db:create db:migrate
+
+echo ""
+echo "✅ Ambiente Docker configurado e rodando!"
+echo ""
+echo "📝 Serviços disponíveis:"
+echo "   - Rails: http://localhost:3000"
+echo "   - PostgreSQL: localhost:5432"
+echo "   - Redis: localhost:6379"
+echo ""
+echo "📋 Comandos úteis:"
+echo "   - Ver logs: docker-compose logs -f"
+echo "   - Parar: docker-compose down"
+echo "   - Parar e remover volumes: docker-compose down -v"
+echo "   - Console Rails: docker-compose exec web bin/rails console"
+echo "   - Executar testes: docker-compose exec web bin/rails test"
+echo ""
+

@@ -2,8 +2,11 @@ class SendReviewFlowJob < ApplicationJob
   queue_as :default
 
   def perform(customer_phone, product_name, flow_id, flow_cta="Iniciar Avaliação")
-    token = Rails.application.credentials.whatsapp[:access_token]
-    phone_id = Rails.application.credentials.whatsapp[:phone_number_id]
+    token = ENV['WHATSAPP_ACCESS_TOKEN']
+    phone_id = ENV['WHATSAPP_PHONE_NUMBER_ID']
+    
+    raise "WHATSAPP_ACCESS_TOKEN environment variable not set" unless token
+    raise "WHATSAPP_PHONE_NUMBER_ID environment variable not set" unless phone_id
     
     api_url = "https://graph.facebook.com/v22.0/#{phone_id}/messages"
     

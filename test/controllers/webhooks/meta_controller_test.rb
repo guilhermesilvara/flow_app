@@ -8,25 +8,21 @@ class Webhooks::MetaControllerTest < ActionDispatch::IntegrationTest
     @private_key = OpenSSL::PKey::RSA.new(2048)
     @public_key = @private_key.public_key
     @app_secret = "test_secret"
+    @verify_token = "test_verify_token"
     
-    # Mock Credentials
-    @mock_credentials = {
-      whatsapp: {
-        flow_private_key_pem: @private_key.to_pem,
-        app_secret: @app_secret,
-        verify_token: "test_verify_token"
-      }
-    }
-    
-    # Stub Rails.application.credentials.dig
-    Rails.application.credentials.stubs(:dig).with(:whatsapp, :flow_private_key_pem).returns(@private_key.to_pem)
-    Rails.application.credentials.stubs(:dig).with(:whatsapp, :app_secret).returns(@app_secret)
-    Rails.application.credentials.stubs(:dig).with(:whatsapp, :verify_token).returns("test_verify_token")
+    # Configurar variáveis de ambiente para os testes
+    ENV['WHATSAPP_FLOW_PRIVATE_KEY_PEM'] = @private_key.to_pem
+    ENV['WHATSAPP_APP_SECRET'] = @app_secret
+    ENV['WHATSAPP_VERIFY_TOKEN'] = @verify_token
+  end
+  
+  teardown do
+    # Limpar variáveis de ambiente após os testes
+    ENV.delete('WHATSAPP_FLOW_PRIVATE_KEY_PEM')
+    ENV.delete('WHATSAPP_APP_SECRET')
+    ENV.delete('WHATSAPP_VERIFY_TOKEN')
   end
 
-  teardown do
-    # Mocha automatically verifies and unstubs
-  end
 
   test "should verify signature and decrypt payload" do
     # 1. Prepare Data

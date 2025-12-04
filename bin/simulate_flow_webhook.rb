@@ -9,15 +9,15 @@ require 'uri'
 # Tenta carregar do Rails se possível, senão pede input ou usa placeholder
 begin
   require_relative '../config/environment'
-  PRIVATE_KEY_PEM = Rails.application.credentials.dig(:whatsapp, :flow_private_key_pem)
-  APP_SECRET = Rails.application.credentials.dig(:whatsapp, :app_secret)
+  PRIVATE_KEY_PEM = ENV['WHATSAPP_FLOW_PRIVATE_KEY_PEM']
+  APP_SECRET = ENV['WHATSAPP_APP_SECRET']
 rescue
   puts "Não foi possível carregar o ambiente Rails. Certifique-se de executar via 'bin/rails runner bin/simulate_flow_webhook.rb'"
   exit 1
 end
 
 unless PRIVATE_KEY_PEM
-  puts "ERRO: Chave privada não encontrada em Rails.application.credentials.whatsapp[:flow_private_key_pem]"
+  puts "ERRO: Chave privada não encontrada na variável de ambiente WHATSAPP_FLOW_PRIVATE_KEY_PEM"
   exit 1
 end
 

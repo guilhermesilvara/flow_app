@@ -1,0 +1,37 @@
+#!/bin/bash -e
+
+# Enable jemalloc for reduced memory usage and latency.
+if [ -z "${LD_PRELOAD+x}" ] && [ -f /usr/lib/*/libjemalloc.so.2 ]; then
+  export LD_PRELOAD="$(echo /usr/lib/*/libjemalloc.so.2)"
+fi
+
+# Fix permissions for directories that need to be writable
+# This is necessary because volumes are mounted from the host
+# and may have different ownership
+# We run as root here to fix permissions, then switch to rails user
+
+# Create directories if they don't exist
+mkdir -p log tmp/pids tmp/cache tmp/sockets tmp/storage storage
+
+# Fix ownership and permissions for directories that need to be writable
+# Use rails user (UID 1000, GID 1000)
+chown -R rails:rails log tmp storage 2>/dev/null || true
+chmod -R 775 log tmp storage 2>/dev/null || true
+
+# Create log file if it doesn't exist and set permissions
+touch log/development.log 2>/dev/null || true
+chown rails:rails log/development.log 2>/dev/null || true
+chmod 664 log/development.log 2>/dev/null || true
+
+# Remove old PID files
+rm -f tmp/pids/server.pid tmp/pids/*.pid 2>/dev/null || true
+
+# Ensure pids directory exists and is writable
+mkdir -p tmp/pids
+chown rails:rails tmp/pids 2>/dev/null || true
+chmod 775 tmp/pids 2>/dev/null || true
+
+# Switch to rails user for security using gosu
+# gosu is installed in the Dockerfile, so this should always work
+exec gosu rails "$@"
+

@@ -9,7 +9,8 @@
 
 # Ignore all environment files (except templates).
 /.env*
-!/.env*.erb
+!/env*.example
+!/env.docker.example
 
 # Ignore all default key files.
 /config/master.key
@@ -29,6 +30,7 @@
 /storage/*
 !/storage/.keep
 /tmp/storage/*
+!/tmp/storage/
 !/tmp/storage/.keep
 
 # Ignore CI service files.
@@ -37,6 +39,13 @@
 # Ignore development files
 /.devcontainer
 
-# Ignore Docker-related files
+# Ignore Docker-related files (but keep docker-compose.yml and Dockerfiles)
 /.dockerignore
-/Dockerfile*
+# Keep Dockerfile.dev and docker-compose.yml
+
+# Ignore node_modules (will be installed in container)
+/node_modules
+
+# Ignore documentation
+/REGENERATE_CREDENTIALS.md
+/docs

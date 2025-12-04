@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+# Script para iniciar a aplicação em modo desenvolvimento
+# Inicia Rails server e Sidekiq simultaneamente
+
+# Verifica se Redis está rodando
+if ! redis-cli ping &> /dev/null 2>&1; then
+  echo "❌ Redis não está rodando!"
+  echo "Por favor, inicie o Redis antes de continuar:"
+  echo "  Ubuntu/Debian: sudo systemctl start redis-server"
+  echo "  macOS: brew services start redis"
+  exit 1
+fi
+
+# Verifica se PostgreSQL está rodando
+if ! pg_isready &> /dev/null 2>&1; then
+  echo "⚠️  PostgreSQL pode não estar rodando. Verifique se o serviço está ativo."
+fi
+
+echo "🚀 Iniciando aplicação em modo desenvolvimento..."
+echo ""
+echo "📝 Rails Server será iniciado em: http://localhost:3000"
+echo "⚙️  Sidekiq será iniciado em background"
+echo ""
+echo "⚠️  NOTA: Este script inicia apenas o Rails server."
+echo "   Para iniciar o Sidekiq, abra outro terminal e execute:"
+echo "   bundle exec sidekiq"
+echo ""
+echo "   Ou use 'foreman start -f Procfile.dev' se tiver o Foreman instalado."
+echo ""
+echo "Pressione Ctrl+C para parar o servidor"
+echo ""
+
+# Inicia apenas o Rails server
+# Para iniciar Sidekiq também, use: foreman start -f Procfile.dev
+bin/rails server
+

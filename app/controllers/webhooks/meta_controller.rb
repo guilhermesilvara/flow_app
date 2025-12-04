@@ -8,7 +8,7 @@ class Webhooks::MetaController < ApplicationController
 
   def receive
     if request.method == 'GET'
-      if params['hub.mode'] == 'subscribe' && params['hub.verify_token'] == Rails.application.credentials.dig(:whatsapp, :verify_token)
+      if params['hub.mode'] == 'subscribe' && params['hub.verify_token'] == ENV['WHATSAPP_VERIFY_TOKEN']
         render plain: params['hub.challenge'], status: :ok
       else
         head :forbidden
@@ -56,8 +56,8 @@ class Webhooks::MetaController < ApplicationController
   private
 
   def decrypt_request(encrypted_flow_data, encrypted_aes_key, initial_vector)
-    private_key_pem = Rails.application.credentials.dig(:whatsapp, :flow_private_key_pem)
-    raise "Rails.application.credentials.whatsapp[:flow_private_key_pem] not set" unless private_key_pem
+    private_key_pem = ENV['WHATSAPP_FLOW_PRIVATE_KEY_PEM']
+    raise "WHATSAPP_FLOW_PRIVATE_KEY_PEM environment variable not set" unless private_key_pem
 
     private_key_pem = private_key_pem.gsub('\\n', "\n")
     
