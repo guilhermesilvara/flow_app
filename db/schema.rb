@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_12_14_235111) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_15_005231) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -84,6 +84,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_14_235111) do
     t.text "system_prompt"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "ai_config", default: {"model"=>"gpt-4o", "provider"=>"openai"}
   end
 
   add_foreign_key "conversations", "customers"
