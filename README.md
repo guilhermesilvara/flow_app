@@ -1,6 +1,16 @@
 # Flow App
 
-Aplicação Rails API para gerenciamento de fluxos de revisão.
+Aplicação Rails API para gerenciamento de fluxos de revisão e sistema RAG para atendimento automatizado via WhatsApp.
+
+## 🌟 Funcionalidades Principais
+
+- **Flow de Revisão**: Gerenciamento de feedbacks e aprovações.
+- **Sistema RAG (Retrieval-Augmented Generation)**:
+  - Atendimento automatizado com IA (OpenAI).
+  - Contexto personalizado por Loja (`Store`).
+  - Histórico de conversas (`Conversation`).
+  - Integração assíncrona via Sidekiq.
+- **API Restfult**: Documentada com Swagger/OpenAPI.
 
 ## 🐳 Executando com Docker (Recomendado)
 
@@ -185,6 +195,9 @@ Edite o arquivo `.env` e configure as variáveis necessárias:
 - `WHATSAPP_ACCESS_TOKEN`: Access Token para enviar mensagens via WhatsApp API
 - `WHATSAPP_PHONE_NUMBER_ID`: Phone Number ID do WhatsApp Business
 
+#### Variáveis IA (Novo):
+- `OPENAI_ACCESS_TOKEN`: Chave de API da OpenAI (necessária para o RAG).
+
 #### Variáveis opcionais:
 - `REDIS_URL`: URL de conexão do Redis (padrão: `redis://localhost:6379/0`)
 - `DATABASE_URL`: URL de conexão do PostgreSQL (opcional)
@@ -255,6 +268,10 @@ Isso iniciará tanto o Rails server quanto o Sidekiq simultaneamente.
    ```
    Depois acesse: `http://localhost:3000/sidekiq`
 
+3. **Documentação da API (Swagger)**:
+   Acesse a documentação interativa da API em:
+   `http://localhost:3000/api-docs`
+
 ## 🧪 Executando Testes
 
 ```bash
@@ -270,9 +287,10 @@ bin/rails test --verbose
 
 ## 📝 Estrutura do Projeto
 
-- `app/models/`: Modelos (Customer, Product, Review)
-- `app/controllers/`: Controladores da API
-- `app/jobs/`: Jobs do Sidekiq
+- `app/models/`: Modelos (Customer, Product, Review, Store, Conversation, Message)
+- `app/controllers/api/v1/`: Endpoints da API (Stores, Customers, Conversations)
+- `app/services/`: Lógica de negócios (AiConversationService)
+- `app/jobs/`: Jobs do Sidekiq (ProcessConversationJob)
 - `config/`: Configurações da aplicação
 - `db/`: Migrações e schema do banco de dados
 

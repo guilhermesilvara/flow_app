@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  mount Rswag::Ui::Engine => '/api-docs'
+  mount Rswag::Api::Engine => '/api-docs'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -6,7 +8,17 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   namespace :webhooks do
-    match 'meta/receive', to: 'meta#receive', via: [:get, :post]
+    match "meta/receive", to: "meta#receive", via: [ :get, :post ]
+  end
+
+  namespace :api do
+    namespace :v1 do
+      resources :stores
+      resources :customers
+      resources :conversations do
+        resources :messages, only: [:index, :create]
+      end
+    end
   end
 
   # Defines the root path route ("/")

@@ -10,16 +10,54 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_12_03_134947) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_14_235111) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "conversations", force: :cascade do |t|
+    t.bigint "customer_id", null: false
+    t.bigint "store_id", null: false
+    t.string "status", default: "active"
+    t.jsonb "context_data", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_conversations_on_customer_id"
+    t.index ["store_id"], name: "index_conversations_on_store_id"
+  end
 
   create_table "customers", force: :cascade do |t|
     t.string "phone_number"
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "store_id", null: false
+    t.jsonb "metadata", default: {}
     t.index ["phone_number"], name: "index_customers_on_phone_number"
+    t.index ["store_id", "phone_number"], name: "index_customers_on_store_id_and_phone_number", unique: true
+    t.index ["store_id"], name: "index_customers_on_store_id"
+  end
+
+  create_table "flow_sessions", force: :cascade do |t|
+    t.bigint "customer_id", null: false
+    t.string "flow_token"
+    t.string "status"
+    t.bigint "product_id", null: false
+    t.integer "step"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_flow_sessions_on_customer_id"
+    t.index ["flow_token"], name: "index_flow_sessions_on_flow_token"
+    t.index ["product_id"], name: "index_flow_sessions_on_product_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.bigint "conversation_id", null: false
+    t.string "role"
+    t.text "content"
+    t.jsonb "metadata", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conversation_id"], name: "index_messages_on_conversation_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -40,6 +78,20 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_03_134947) do
     t.index ["product_id"], name: "index_reviews_on_product_id"
   end
 
+  create_table "stores", force: :cascade do |t|
+    t.string "name"
+    t.jsonb "whatsapp_config", default: {}
+    t.text "system_prompt"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "conversations", "customers"
+  add_foreign_key "conversations", "stores"
+  add_foreign_key "customers", "stores"
+  add_foreign_key "flow_sessions", "customers"
+  add_foreign_key "flow_sessions", "products"
+  add_foreign_key "messages", "conversations"
   add_foreign_key "reviews", "customers"
   add_foreign_key "reviews", "products"
 end

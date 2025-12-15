@@ -18,7 +18,7 @@ gem "puma", ">= 5.0"
 # gem "bcrypt", "~> 3.1.7"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+gem "tzinfo-data", platforms: [ :mingw, :mswin, :x64_mingw, :jruby ]
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -30,12 +30,19 @@ gem "bootsnap", require: false
 # gem "rack-cors"
 
 # Para processamento assíncrono (Webhooks, Envio de Notificações)
-gem 'sidekiq'
-gem 'redis' 
+gem "sidekiq"
+gem "redis"
 
 # Para requisições HTTP seguras à Meta API
-gem 'faraday' 
-gem 'faraday-multipart' # Necessário se for enviar arquivos/mídia
+gem "faraday"
+gem "faraday-multipart" # Necessário se for enviar arquivos/mídia
+
+# Documentação da API
+gem "rswag-api"
+gem "rswag-ui"
+
+# AI Integration
+gem "ruby-openai"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -46,13 +53,21 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-  
+
   # Load environment variables from .env file
   gem "dotenv-rails"
+
+  gem "rspec-rails", "~> 7.0"
+  gem "simplecov", require: false
+  
+  # Test Data Generation
+  gem "faker"
+  gem "factory_bot_rails"
+  gem "rswag-specs"
 end
 
 
 
-gem "mocha", "~> 2.8", :group => :test
 
-gem "pry-rails", "~> 0.3.11", :groups => [:development, :test]
+
+gem "pry-rails", "~> 0.3.11", groups: [ :development, :test ]

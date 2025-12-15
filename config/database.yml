@@ -25,9 +25,9 @@ development:
   # Rails will automatically use DATABASE_URL if set (Docker environment)
   # Otherwise, use the individual settings below
   database: flow_app_development
-  username: <%= ENV.fetch("DATABASE_USER") { "flow_app" } %>
-  password: <%= ENV.fetch("DATABASE_PASSWORD") { "" } %>
-  host: <%= ENV.fetch("DATABASE_HOST") { "localhost" } %>
+  username: <%= ENV.fetch("DATABASE_USER") { "guilherme" } %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD") { "password" } %>
+  host: <%= ENV.fetch("DATABASE_HOST") { "" } %>
   port: <%= ENV.fetch("DATABASE_PORT") { "5432" } %>
 
   # Schema search path. The server defaults to $user,public
