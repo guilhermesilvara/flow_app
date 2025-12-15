@@ -18,6 +18,29 @@ Rails.application.routes.draw do
       resources :conversations do
         resources :messages, only: [:index, :create]
       end
+
+      namespace :whatsapp do
+        resources :business_accounts
+        resources :phone_numbers, only: [:index, :show] do
+          collection do
+            post :sync
+          end
+        end
+        resources :templates do
+          collection do
+            post :sync
+          end
+        end
+        resources :flows do
+          collection do
+            post :sync
+          end
+          member do
+            post :publish
+            post :deprecate
+          end
+        end
+      end
     end
   end
 

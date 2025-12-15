@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_12_15_005231) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_15_010341) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -87,6 +87,61 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_15_005231) do
     t.jsonb "ai_config", default: {"model"=>"gpt-4o", "provider"=>"openai"}
   end
 
+  create_table "whatsapp_business_accounts", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.string "waba_id", null: false
+    t.string "name"
+    t.string "timezone_id"
+    t.string "currency"
+    t.string "message_template_namespace"
+    t.text "access_token"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["store_id"], name: "index_whatsapp_business_accounts_on_store_id"
+    t.index ["waba_id"], name: "index_whatsapp_business_accounts_on_waba_id", unique: true
+  end
+
+  create_table "whatsapp_flows", force: :cascade do |t|
+    t.bigint "whatsapp_business_account_id", null: false
+    t.string "flow_id", null: false
+    t.string "name"
+    t.string "status"
+    t.jsonb "categories"
+    t.jsonb "validation_errors"
+    t.jsonb "json_body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["flow_id"], name: "index_whatsapp_flows_on_flow_id", unique: true
+    t.index ["whatsapp_business_account_id"], name: "index_whatsapp_flows_on_whatsapp_business_account_id"
+  end
+
+  create_table "whatsapp_phone_numbers", force: :cascade do |t|
+    t.bigint "whatsapp_business_account_id", null: false
+    t.string "phone_number_id", null: false
+    t.string "display_phone_number"
+    t.string "verified_name"
+    t.string "quality_rating"
+    t.string "status"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["phone_number_id"], name: "index_whatsapp_phone_numbers_on_phone_number_id", unique: true
+    t.index ["whatsapp_business_account_id"], name: "index_whatsapp_phone_numbers_on_whatsapp_business_account_id"
+  end
+
+  create_table "whatsapp_templates", force: :cascade do |t|
+    t.bigint "whatsapp_business_account_id", null: false
+    t.string "template_id", null: false
+    t.string "name"
+    t.string "language"
+    t.string "status"
+    t.string "category"
+    t.jsonb "components"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["template_id"], name: "index_whatsapp_templates_on_template_id", unique: true
+    t.index ["whatsapp_business_account_id"], name: "index_whatsapp_templates_on_whatsapp_business_account_id"
+  end
+
   add_foreign_key "conversations", "customers"
   add_foreign_key "conversations", "stores"
   add_foreign_key "customers", "stores"
@@ -95,4 +150,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_15_005231) do
   add_foreign_key "messages", "conversations"
   add_foreign_key "reviews", "customers"
   add_foreign_key "reviews", "products"
+  add_foreign_key "whatsapp_business_accounts", "stores"
+  add_foreign_key "whatsapp_flows", "whatsapp_business_accounts"
+  add_foreign_key "whatsapp_phone_numbers", "whatsapp_business_accounts"
+  add_foreign_key "whatsapp_templates", "whatsapp_business_accounts"
 end

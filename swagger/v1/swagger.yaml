@@ -196,6 +196,315 @@ paths:
       responses:
         '204':
           description: no content
+  "/api/v1/whatsapp/business_accounts":
+    get:
+      summary: list business_accounts
+      tags:
+      - WhatsApp Business Accounts
+      responses:
+        '200':
+          description: successful
+    post:
+      summary: create business_account
+      tags:
+      - WhatsApp Business Accounts
+      parameters: []
+      responses:
+        '201':
+          description: created
+        '422':
+          description: unprocessable entity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                store_id:
+                  type: integer
+                waba_id:
+                  type: string
+                name:
+                  type: string
+                timezone_id:
+                  type: string
+                currency:
+                  type: string
+                message_template_namespace:
+                  type: string
+                access_token:
+                  type: string
+              required:
+              - store_id
+              - waba_id
+              - name
+  "/api/v1/whatsapp/business_accounts/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: show business_account
+      tags:
+      - WhatsApp Business Accounts
+      responses:
+        '200':
+          description: successful
+    put:
+      summary: update business_account
+      tags:
+      - WhatsApp Business Accounts
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                access_token:
+                  type: string
+    delete:
+      summary: delete business_account
+      tags:
+      - WhatsApp Business Accounts
+      responses:
+        '204':
+          description: no content
+  "/api/v1/whatsapp/flows":
+    get:
+      summary: list flows
+      tags:
+      - WhatsApp Flows
+      parameters:
+      - name: whatsapp_business_account_id
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: successful
+    post:
+      summary: create flow
+      tags:
+      - WhatsApp Flows
+      parameters: []
+      responses:
+        '201':
+          description: created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                whatsapp_business_account_id:
+                  type: integer
+                name:
+                  type: string
+                categories:
+                  type: array
+                  items:
+                    type: string
+              required:
+              - whatsapp_business_account_id
+              - name
+  "/api/v1/whatsapp/flows/sync":
+    post:
+      summary: sync flows
+      tags:
+      - WhatsApp Flows
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                whatsapp_business_account_id:
+                  type: integer
+              required:
+              - whatsapp_business_account_id
+  "/api/v1/whatsapp/flows/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: show flow
+      tags:
+      - WhatsApp Flows
+      responses:
+        '200':
+          description: successful
+  "/api/v1/whatsapp/flows/{id}/publish":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: publish flow
+      tags:
+      - WhatsApp Flows
+      responses:
+        '200':
+          description: successful
+  "/api/v1/whatsapp/flows/{id}/deprecate":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: deprecate flow
+      tags:
+      - WhatsApp Flows
+      responses:
+        '200':
+          description: successful
+  "/api/v1/whatsapp/phone_numbers":
+    get:
+      summary: list phone_numbers
+      tags:
+      - WhatsApp Phone Numbers
+      responses:
+        '200':
+          description: successful
+  "/api/v1/whatsapp/phone_numbers/sync":
+    post:
+      summary: sync phone_numbers
+      tags:
+      - WhatsApp Phone Numbers
+      parameters: []
+      responses:
+        '200':
+          description: successful
+        '422':
+          description: unprocessable entity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                whatsapp_business_account_id:
+                  type: integer
+              required:
+              - whatsapp_business_account_id
+  "/api/v1/whatsapp/phone_numbers/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: show phone_number
+      tags:
+      - WhatsApp Phone Numbers
+      responses:
+        '200':
+          description: successful
+  "/api/v1/whatsapp/templates":
+    get:
+      summary: list templates
+      tags:
+      - WhatsApp Templates
+      parameters:
+      - name: whatsapp_business_account_id
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: successful
+    post:
+      summary: create template
+      tags:
+      - WhatsApp Templates
+      parameters: []
+      responses:
+        '201':
+          description: created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                whatsapp_business_account_id:
+                  type: integer
+                name:
+                  type: string
+                category:
+                  type: string
+                language:
+                  type: string
+                components:
+                  type: array
+                  items:
+                    type: object
+              required:
+              - whatsapp_business_account_id
+              - name
+              - category
+              - components
+  "/api/v1/whatsapp/templates/sync":
+    post:
+      summary: sync templates
+      tags:
+      - WhatsApp Templates
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                whatsapp_business_account_id:
+                  type: integer
+              required:
+              - whatsapp_business_account_id
+  "/api/v1/whatsapp/templates/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: show template
+      tags:
+      - WhatsApp Templates
+      responses:
+        '200':
+          description: successful
+    delete:
+      summary: delete template
+      tags:
+      - WhatsApp Templates
+      responses:
+        '204':
+          description: no content
 servers:
 - url: http://{defaultHost}
   variables:
