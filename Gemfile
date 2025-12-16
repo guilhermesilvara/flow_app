@@ -30,6 +30,9 @@ gem "bootsnap", require: false
 # gem "rack-cors"
 
 # Para processamento assíncrono (Webhooks, Envio de Notificações)
+gem "devise"
+gem "devise-jwt"
+gem "rack-cors"
 gem "sidekiq"
 gem "redis"
 
@@ -65,6 +68,7 @@ group :development, :test do
   gem "faker"
   gem "factory_bot_rails"
   gem "rswag-specs"
+  gem "shoulda-matchers"
 end
 
 

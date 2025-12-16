@@ -4,6 +4,7 @@ require "json"
 require "openssl"
 
 class Webhooks::MetaController < ApplicationController
+  skip_before_action :authenticate_user!
   TAG_LENGTH = 16
 
   def receive

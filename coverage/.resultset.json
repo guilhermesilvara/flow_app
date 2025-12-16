@@ -1,6 +1,115 @@
 {
   "RSpec": {
-    "coverage": {},
-    "timestamp": 1765761100
+    "coverage": {
+      "/home/guilherme/projects/flow_app/app/models/user.rb": {
+        "lines": [
+          1,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/models/application_record.rb": {
+        "lines": [
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/forms/review_submission_form.rb": {
+        "lines": [
+          1,
+          1,
+          null,
+          1,
+          null,
+          1,
+          1,
+          null,
+          1,
+          2,
+          null,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          1,
+          null,
+          null,
+          0,
+          null,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/models/flow_session.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          null,
+          1,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/models/customer.rb": {
+        "lines": [
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/models/store.rb": {
+        "lines": [
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/models/product.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/guilherme/projects/flow_app/app/models/review.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "timestamp": 1765926215
   }
 }

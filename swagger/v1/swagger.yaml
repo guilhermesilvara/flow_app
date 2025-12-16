@@ -4,6 +4,51 @@ info:
   title: API V1
   version: v1
 paths:
+  "/users/sign_in":
+    post:
+      summary: login
+      tags:
+      - Authentication
+      parameters: []
+      security: []
+      responses:
+        '200':
+          description: successful
+          headers:
+            Authorization:
+              schema:
+                type: string
+                description: Bearer token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: object
+                  properties:
+                    email:
+                      type: string
+                    password:
+                      type: string
+                  required:
+                  - email
+                  - password
+              required:
+              - user
+  "/users/sign_out":
+    delete:
+      summary: logout
+      tags:
+      - Authentication
+      security:
+        - Bearer: []
+      responses:
+        '200':
+          description: successful
+        '401':
+          description: unauthorized
   "/api/v1/conversations":
     get:
       summary: list conversations
@@ -510,3 +555,12 @@ servers:
   variables:
     defaultHost:
       default: localhost:3000
+      default: localhost:3000
+components:
+  securitySchemes:
+    Bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - Bearer: []

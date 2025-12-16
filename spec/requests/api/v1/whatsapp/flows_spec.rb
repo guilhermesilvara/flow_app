@@ -4,10 +4,13 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
   path '/api/v1/whatsapp/flows' do
     get('list flows') do
       tags 'WhatsApp Flows'
+      security [Bearer: []]
       produces 'application/json'
       parameter name: :whatsapp_business_account_id, in: :query, type: :string, required: false
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:whatsapp_business_account_id) { nil }
         run_test!
       end
@@ -15,6 +18,7 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
 
     post('create flow') do
       tags 'WhatsApp Flows'
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :payload, in: :body, schema: {
         type: :object,
@@ -27,6 +31,8 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
       }
 
       response(201, 'created') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:waba) { create(:whatsapp_business_account) }
         let(:payload) { 
           { 
@@ -50,6 +56,7 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
   path '/api/v1/whatsapp/flows/sync' do
     post('sync flows') do
       tags 'WhatsApp Flows'
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :payload, in: :body, schema: {
         type: :object,
@@ -60,9 +67,11 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
       }
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:waba) { create(:whatsapp_business_account) }
         let(:payload) { { whatsapp_business_account_id: waba.id } }
-        
+
         before do
           allow_any_instance_of(Whatsapp::FlowService).to receive(:list_flows).and_return(true)
         end
@@ -77,9 +86,12 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
 
     get('show flow') do
       tags 'WhatsApp Flows'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:flow) { create(:whatsapp_flow) }
         let(:id) { flow.id }
         run_test!
@@ -92,9 +104,12 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
 
     post('publish flow') do
       tags 'WhatsApp Flows'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:flow) { create(:whatsapp_flow, status: 'DRAFT') }
         let(:id) { flow.id }
         
@@ -112,9 +127,12 @@ RSpec.describe 'api/v1/whatsapp/flows', type: :request do
 
     post('deprecate flow') do
       tags 'WhatsApp Flows'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:flow) { create(:whatsapp_flow, status: 'PUBLISHED') }
         let(:id) { flow.id }
         

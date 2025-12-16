@@ -4,15 +4,19 @@ RSpec.describe 'api/v1/conversations', type: :request do
   path '/api/v1/conversations' do
     get('list conversations') do
       tags 'Conversations'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         run_test!
       end
     end
 
     post('create conversation') do
       tags 'Conversations'
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :conversation, in: :body, schema: {
         type: :object,
@@ -26,6 +30,8 @@ RSpec.describe 'api/v1/conversations', type: :request do
       }
 
       response(201, 'created') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:my_customer) { create(:customer) }
         let(:my_store) { my_customer.store }
         let(:conversation) { { customer_id: my_customer.id, store_id: my_store.id, status: 'active' } }
@@ -39,11 +45,16 @@ RSpec.describe 'api/v1/conversations', type: :request do
 
     get('show conversation') do
       tags 'Conversations'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:id) { create(:conversation).id }
-        run_test!
+        run_test! do |response|
+          puts "Response Body: #{response.body}" unless response.status == 200
+        end
       end
     end
   end

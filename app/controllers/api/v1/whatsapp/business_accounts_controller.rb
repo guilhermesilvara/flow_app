@@ -40,9 +40,9 @@ module Api
         end
 
         def waba_params
-          params.require(:whatsapp_business_account).permit(
-            :store_id, :waba_id, :name, :timezone_id, :currency, 
-            :message_template_namespace, :access_token
+          params.permit(
+            :store_id, :waba_id, :name, :timezone_id, :currency,
+            :message_template_namespace, :access_token, :whatsapp_business_account
           )
         end
       end

@@ -4,9 +4,12 @@ RSpec.describe 'api/v1/whatsapp/phone_numbers', type: :request do
   path '/api/v1/whatsapp/phone_numbers' do
     get('list phone_numbers') do
       tags 'WhatsApp Phone Numbers'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         run_test!
       end
     end
@@ -15,6 +18,7 @@ RSpec.describe 'api/v1/whatsapp/phone_numbers', type: :request do
   path '/api/v1/whatsapp/phone_numbers/sync' do
     post('sync phone_numbers') do
       tags 'WhatsApp Phone Numbers'
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :payload, in: :body, schema: {
         type: :object,
@@ -25,6 +29,8 @@ RSpec.describe 'api/v1/whatsapp/phone_numbers', type: :request do
       }
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:waba) { create(:whatsapp_business_account) }
         let(:payload) { { whatsapp_business_account_id: waba.id } }
         
@@ -36,6 +42,8 @@ RSpec.describe 'api/v1/whatsapp/phone_numbers', type: :request do
       end
       
       response(422, 'unprocessable entity') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:waba) { create(:whatsapp_business_account) }
         let(:payload) { { whatsapp_business_account_id: waba.id } }
         
@@ -55,9 +63,12 @@ RSpec.describe 'api/v1/whatsapp/phone_numbers', type: :request do
 
     get('show phone_number') do
       tags 'WhatsApp Phone Numbers'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:phone) { create(:whatsapp_phone_number) }
         let(:id) { phone.id }
         run_test!

@@ -4,9 +4,12 @@ RSpec.describe 'api/v1/stores', type: :request do
   path '/api/v1/stores' do
     get('list stores') do
       tags 'Stores'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         after do |example|
           example.metadata[:response][:content] = {
             'application/json' => {
@@ -20,6 +23,7 @@ RSpec.describe 'api/v1/stores', type: :request do
 
     post('create store') do
       tags 'Stores'
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :store, in: :body, schema: {
         type: :object,
@@ -32,12 +36,16 @@ RSpec.describe 'api/v1/stores', type: :request do
       }
 
       response(201, 'created') do
-        let(:store) { { name: 'My Store', system_prompt: 'You are helpful', whatsapp_config: {} } }
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
+        let(:store) { { name: 'My Store', system_prompt: 'Prompt', whatsapp_config: {} } }
         run_test!
       end
 
       response(422, 'unprocessable entity') do
-        let(:store) { { name: nil } } # invalid
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
+        let(:store) { { name: '' } }
         run_test!
       end
     end
@@ -48,14 +56,19 @@ RSpec.describe 'api/v1/stores', type: :request do
 
     get('show store') do
       tags 'Stores'
+      security [Bearer: []]
       produces 'application/json'
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:id) { create(:store).id }
         run_test!
       end
 
       response(404, 'not found') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:id) { 'invalid' }
         run_test!
       end
@@ -63,6 +76,7 @@ RSpec.describe 'api/v1/stores', type: :request do
 
     patch('update store') do
       tags 'Stores'
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :store, in: :body, schema: {
         type: :object,
@@ -73,16 +87,21 @@ RSpec.describe 'api/v1/stores', type: :request do
       }
 
       response(200, 'successful') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:id) { create(:store).id }
-        let(:store) { { name: 'Updated Name' } }
+        let(:store) { { name: 'New Name' } }
         run_test!
       end
     end
 
     delete('delete store') do
       tags 'Stores'
+      security [Bearer: []]
 
       response(204, 'no content') do
+        let(:user) { create(:user) }
+        let(:Authorization) { authenticated_header(user)['Authorization'] }
         let(:id) { create(:store).id }
         run_test!
       end
