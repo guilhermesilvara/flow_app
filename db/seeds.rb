@@ -6,10 +6,21 @@ puts "🌱 Starting Seeds..."
 
 # Cleanup
 puts "Cleaning up existing data..."
+Review.destroy_all
 Message.destroy_all
 Conversation.destroy_all
+FlowSession.destroy_all
 Customer.destroy_all
+WhatsappPhoneNumber.destroy_all
+WhatsappFlow.destroy_all
+WhatsappTemplate.destroy_all
+WhatsappBusinessAccount.destroy_all
 Store.destroy_all
+User.destroy_all
+
+# Users
+puts "Creating Users..."
+User.create!(email: "admin@flowapp.com", password: "password123", password_confirmation: "password123")
 
 # Store 1: OpenAI
 puts "Creating Store: Pizza Planet (OpenAI)..."
@@ -24,6 +35,25 @@ store_openai = Store.create!(
   whatsapp_config: { "phone_number_id" => "123456" }
 )
 
+puts "Creating WABA for Pizza Planet..."
+waba_openai = WhatsappBusinessAccount.create!(
+  store: store_openai,
+  waba_id: "waba_123_openai",
+  name: "Pizza Planet WABA",
+  timezone_id: "America/Sao_Paulo",
+  currency: "BRL",
+  access_token: "placeholder_token"
+)
+
+WhatsappPhoneNumber.create!(
+  whatsapp_business_account: waba_openai,
+  phone_number_id: "123456",
+  display_phone_number: "+5511999999999",
+  verified_name: "Pizza Planet",
+  quality_rating: "GREEN",
+  status: "CONNECTED"
+)
+
 # Store 2: Gemini
 puts "Creating Store: Tech Wizard (Gemini)..."
 store_gemini = Store.create!(
@@ -35,6 +65,25 @@ store_gemini = Store.create!(
     "api_key" => ENV['GEMINI_API_KEY'] || "placeholder_key"
   },
   whatsapp_config: { "phone_number_id" => "654321" }
+)
+
+puts "Creating WABA for Tech Wizard..."
+waba_gemini = WhatsappBusinessAccount.create!(
+  store: store_gemini,
+  waba_id: "waba_456_gemini",
+  name: "Tech Wizard WABA",
+  timezone_id: "America/Sao_Paulo",
+  currency: "USD",
+  access_token: "placeholder_token_gemini"
+)
+
+WhatsappPhoneNumber.create!(
+  whatsapp_business_account: waba_gemini,
+  phone_number_id: "654321",
+  display_phone_number: "+5511888888888",
+  verified_name: "Tech Wizard",
+  quality_rating: "GREEN",
+  status: "CONNECTED"
 )
 
 # Customers

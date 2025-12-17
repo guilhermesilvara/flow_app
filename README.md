@@ -65,7 +65,7 @@ docker-compose restart web
 
 # Executar comandos Rails
 docker-compose exec web bin/rails console
-docker-compose exec web bin/rails test
+docker-compose exec web bin/rails bundle exec rspec spec/
 docker-compose exec web bin/rails db:migrate
 
 # Reconstruir imagens após mudanças no Gemfile
@@ -271,18 +271,17 @@ Isso iniciará tanto o Rails server quanto o Sidekiq simultaneamente.
 3. **Documentação da API (Swagger)**:
    Acesse a documentação interativa da API em:
    `http://localhost:3000/api-docs`
+   
+   Para regenerar a documentação após alterações:
+   ```bash
+   rake swagger:update
+   ```
 
 ## 🧪 Executando Testes
 
 ```bash
 # Executar todos os testes
-bin/rails test
-
-# Executar testes de um arquivo específico
-bin/rails test test/models/customer_test.rb
-
-# Executar testes com cobertura
-bin/rails test --verbose
+bin/rails rspec spec/  
 ```
 
 ## 📝 Estrutura do Projeto
