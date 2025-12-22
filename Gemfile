@@ -61,7 +61,7 @@ group :development, :test do
   # Load environment variables from .env file
   gem "dotenv-rails"
 
-  gem "rspec-rails", "~> 7.0"
+  gem "rspec-rails", "~> 8.0"
   gem "simplecov", require: false
   
   # Test Data Generation
